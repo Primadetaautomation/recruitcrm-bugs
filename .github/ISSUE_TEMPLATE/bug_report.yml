@@ -1,0 +1,81 @@
+name: Bug Report
+description: Report a bug you found during testing
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - Critical - App crashes / data loss
+        - High - Feature broken, no workaround
+        - Medium - Feature broken, workaround exists
+        - Low - Minor / cosmetic issue
+    validations:
+      required: true
+
+  - type: input
+    id: page
+    attributes:
+      label: Page / Screen
+      description: Which page or screen did this happen on?
+      placeholder: e.g. Login page, Dashboard, Settings
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Step-by-step how to reproduce the bug
+      placeholder:
+        1. Go to '...'
+        2. Click on '...'
+        3. Scroll down to '...'
+        4. See error
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What should happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Behavior
+      description: What actually happened?
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser & Device
+      placeholder: e.g. Chrome 120 on Windows 11, Safari on iPhone 15
+    validations:
+      required: false
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots / Screen Recording
+      description: Drag and drop screenshots or video here
+      placeholder: Paste screenshots or video
+  - type: textarea
+    id: console
+    attributes:
+      label: Console Errors (if any)
+      description: Open browser DevTools (F12) → Console tab → paste errors here
+      render: shell
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional Notes
+      description: Any other context
